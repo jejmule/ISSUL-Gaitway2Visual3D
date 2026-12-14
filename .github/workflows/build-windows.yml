@@ -1,0 +1,47 @@
+name: Build Windows Executable
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "feat/**"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build Windows executable with PyInstaller
+        working-directory: App
+        run: |
+          pyinstaller --noconfirm --clean gaitway2visual3d.spec
+
+      - name: Verify build output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "App/dist/gaitway2visual3d/gaitway2visual3d.exe")) {
+            throw "Build failed: gaitway2visual3d.exe not found"
+          }
+          Get-ChildItem "App/dist/gaitway2visual3d"
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaitway2visual3d-windows
+          path: App/dist/gaitway2visual3d/
+          retention-days: 30

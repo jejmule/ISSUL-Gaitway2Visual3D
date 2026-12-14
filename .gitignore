@@ -1,0 +1,14 @@
+
+# Ignore virtual environments and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Ignore build folder and all its contents
+build/
+build/**
+App/build/
+App/build/**
+
+# Ignore all .txt files in TestFolder
+TestFolder/**/*.txt

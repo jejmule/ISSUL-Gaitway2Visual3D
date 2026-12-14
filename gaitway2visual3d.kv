@@ -6,8 +6,10 @@ BoxLayout:
         size_hint_y: 0.1
     TextInput:
         id: host_path
-        text: ""   
-        size_hint_y: 0.1
+        size_hint_y: 0.08
+    TextInput:
+        id: target_rate
+        size_hint_y: 0.08
     FileChooserListView:
         id: filechooser
         dirselect: True
@@ -17,7 +19,7 @@ BoxLayout:
     TextInput:
         id: text_input
         text: ""
-        size_hint_y: 0.3
+        size_hint_y: 0.34
     Button:
         text: 'Process'
         on_press: app.process_files()
